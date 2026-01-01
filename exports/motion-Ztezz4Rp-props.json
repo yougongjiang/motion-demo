@@ -1,0 +1,7 @@
+{
+  "code": "const Animation = ({ item }) => {\n  const frame = useCurrentFrame();\n  const { fps } = useVideoConfig();\n\n  // 小球的初始大小\n  const initialSize = Math.min(item.width, item.height) * 0.1;\n\n  // 弹跳动画：使用spring来模拟弹跳效果\n  const yOffset = spring({\n    frame: frame,\n    fps: fps,\n    config: {\n      damping: 10, // 阻尼\n      stiffness: 80, // 刚度\n    },\n  });\n\n  // 将spring动画的输出范围映射到小球的垂直位置上\n  const yPosition = item.height / 2 - initialSize / 2 - yOffset * 50;\n\n  // 限制yPosition的范围，防止小球超出屏幕\n  const clampedYPosition = Math.max(0, Math.min(item.height - initialSize, yPosition));\n\n  return (\n    <AbsoluteFill style={{ backgroundColor: 'white' }}>\n      <div\n        style={{\n          position: 'absolute',\n          left: item.width / 2 - initialSize / 2,\n          top: clampedYPosition,\n          width: initialSize,\n          height: initialSize,\n          borderRadius: '50%',\n          backgroundColor: 'blue',\n        }}\n      />\n    </AbsoluteFill>\n  );\n};\n",
+  "width": 400,
+  "height": 300,
+  "fps": 30,
+  "duration": 5
+}

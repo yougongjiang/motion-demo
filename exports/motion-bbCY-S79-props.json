@@ -1,0 +1,7 @@
+{
+  "code": "const Animation = ({ item }) => {\n  const frame = useCurrentFrame();\n  const { fps } = useVideoConfig();\n  const durationInFrames = item.duration * fps;\n\n  // 计算剩余时间（秒）\n  const timeLeft = Math.max(0, item.duration - frame / fps);\n  \n  // 将剩余时间格式化为字符串\n  const minutes = Math.floor(timeLeft / 60);\n  const seconds = Math.floor(timeLeft % 60);\n  const formattedTime = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;\n\n  // 动画缩放效果\n  const scale = interpolate(frame, [0, durationInFrames], [0.5, 1], { extrapolateRight: 'clamp' });\n  const opacity = interpolate(frame, [0, 30], [0, 1], { extrapolateRight: 'clamp' });\n\n  return (\n    <AbsoluteFill style={{ backgroundColor: 'black', justifyContent: 'center', alignItems: 'center', display: 'flex' }}>\n      <div style={{\n        fontSize: 50,\n        fontWeight: 'bold',\n        color: 'white',\n        transform: `scale(${scale})`,\n        opacity: opacity\n      }}>\n        {formattedTime}\n      </div>\n    </AbsoluteFill>\n  );\n};\n",
+  "width": 400,
+  "height": 300,
+  "fps": 60,
+  "duration": 5
+}
